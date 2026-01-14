@@ -1,0 +1,22 @@
+study_id,event,n_patients,percent,severity,timepoint
+PMID_39287607,Finger paresthesia,0,0,NA,overall
+PMID_39287607,Orofacial paresthesia,0,0,NA,overall
+PMID_39287607,Ataxia,0,0,NA,overall
+PMID_39287607,Hemiparesis,0,0,NA,overall
+PMID_39287607,Dysmetria,0,0,NA,overall
+PMID_39287607,Mild vocal change,0,0,NA,overall
+PMID_39287607,Unsteady gait,0,0,NA,overall
+PMID_39287607,Scalp numbness,0,0,transient,overall
+PMID_39287607,Headache,3,30,transient,overall
+PMID_39287607,Dizziness or vertigo,5,50,transient,overall
+PMID_39287607,Head pain or heat sensation,2,20,transient,overall
+PMID_39287607,Stomach pain/nausea/emesis,0,0,transient,overall
+PMID_39287607,Tinnitus,0,0,transient,overall
+PMID_39287607,Periorbital swelling,0,0,transient,overall
+PMID_39287607,Neck/back/shoulder pain,1,10,transient,overall
+PMID_39287607,Decline in mental status,0,0,transient,overall
+PMID_39287607,Pin site pain,2,20,procedure-related,overall
+PMID_39287607,Anxiety,0,0,transient,overall
+PMID_39287607,Lightheadedness,0,0,transient,overall
+PMID_39287607,Right-sided ecchymosis,0,0,transient,overall
+PMID_39287607,Spot in visual field,0,0,transient,overall

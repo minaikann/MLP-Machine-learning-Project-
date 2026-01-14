@@ -1,0 +1,4 @@
+study_id,event,n_patients,severity
+PMID_33369354,Dyskinesia,6,mild-moderate
+PMID_33369354,Speech disturbance,15,variable
+PMID_33369354,Gait disturbance,13,variable

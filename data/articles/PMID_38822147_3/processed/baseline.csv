@@ -1,0 +1,2 @@
+study_id,n_patients,laterality,age_mean,age_sd,sex_male_n,sex_male_pct,sex_female_n,sex_female_pct,right_handed_n,right_handed_pct,age_of_onset_mean,age_of_onset_sd,disease_duration_years_mean,disease_duration_years_sd,dominant_hand_treated_n,dominant_hand_treated_pct,led_mg_mean,led_mg_sd,n_previous_medications_mean,n_previous_medications_sd,hoehn_yahr_stage1_n,hoehn_yahr_stage2_n,hoehn_yahr_stage3_n,hoehn_yahr_stage4_n
+PMID_38822147,25,unilateral,63.7,11.3,21,84,4,16,23,92,58.3,11.7,5.4,2.6,17,68,567.1,708.4,3.9,1.9,2,13,9,1

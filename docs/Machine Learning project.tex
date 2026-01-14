@@ -1,0 +1,196 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{titling}
+\setlength{\droptitle}{-3em}  % try -2em, -3em, -4em etc. [web:12][web:44]
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+
+\title{%
+  \Large\textbf{A Synthetic-Data Approach to Neural Network
+  Prediction of Focused Ultrasound Outcomes in
+  Parkinson's Disease}%
+}
+
+\author{%
+  \begin{tabular}{ll}
+    Ikann Deborah Mina & Keita Yann \\
+    M2 Data Management in Biosciences &
+    M2 Data Management in Biosciences \\
+    Université Catholique de Lille &
+    Université Catholique de Lille \\
+    \href{mailto:minaikann@gmail.com}{minaikann@gmail.com} &
+    \href{mailto:yatkeit@yahoo.fr}{yatkeit@yahoo.fr}
+  \end{tabular}
+}
+
+\date{}  % no date printed [web:72][web:78]
+
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\vspace*{-0.5em}
+\noindent
+Parkinson's disease is a progressive neurological disorder that affects movement, balance, and quality of life. One non-invasive option for selected, 
+medication‑refractory motor symptoms is magnetic resonance‑guided focused ultrasound (MRgFUS), which targets deep brain nuclei to reduce tremor and rigidity. 
+This project investigates whether neural networks can predict MRgFUS outcomes using only synthetic data generated from published trial summary statistics. 
+Baseline OFF and ON MDS‑UPDRS part III scores, together with treatment laterality and target, were used as inputs to multilayer perceptrons trained to predict off medication scores at 4 and 12 months. 
+On the 4‑month synthetic dataset, the model achieved a mean absolute error (MAE) of 3.38 and a root mean squared error (RMSE) of 4.23 points, 
+indicating reasonably accurate short‑term predictions close to a minimal clinically important change. 
+In contrast, at 12 months the error rose to 11.16 (MAE) and 14.11 (RMSE) points, suggesting that greater clinical and treatment heterogeneity limits reliable long‑term prediction.
+
+
+\end{abstract}
+
+
+\section{Introduction}
+Parkinson's disease is a neurodegenerative disease that affects various systems of the body, including the enteric nervous system, central nervous system, 
+autonomic nervous system, immune system and gastrointestinal tract~\cite{costaParkinsonsDiseaseMultisystem2023}. It is clinically heterogeneous, and it is 
+grouped into motor and non-motor subtypes. One of the main motor subtypes studied is tremor-dominant Parkinson's, a motor subtype linked to the loss of 
+dopaminergic neurones, which has a slower progression rate than the other subtype yet has a negative impact on the daily life of the 
+individual~\cite{tannerParkinsonsDisease2024, yamamotoFocusedUltrasoundThalamotomy2021}. Other motor subtypes include akinetic-rigid/postural instability-gait 
+difficulty (PIGD) and mixed forms, which differ in progression and prognosis~\cite{adamsUpdatedParkinsonsDisease2023}.
+
+Given the central role of dopaminergic degeneration in Parkinson's disease across motor subtypes, current treatments primarily aim to restore or modulate 
+dopamine signalling and improve motor function. Dopamine is a neurotransmitter synthesised at the substantia nigra, the hypothalamus and the ventral tegmental area,
+and it plays key roles in movement, coordination and learning. Although there is no cure, there are various ways to manage and reduce the symptoms. Medications like L-DOPA 
+combined with other medications are used to increase the amount of dopamine, and surgical interventions like deep brain stimulation (DBS) are used to increase the motor 
+function for advanced PD cases~\cite{bidesiRoleNeuroimagingParkinsons2021}. 
+
+Among newer non-invasive or minimally invasive approaches, transcranial magnetic resonance-guided focused ultrasound (MRgFUS) has emerged as an alternative for treating selected,
+medication-refractory motor symptoms in Parkinson's disease~\cite{schlesingerMRIGuidedFocusedUltrasound2017}. Under anaesthesia, a stereotactic frame will be attached to the skull. 
+The site of treatment will be decided based on the patient's dominant hand (left hemisphere if the patient is right-handed and right hemisphere if the patient is left-handed) and how 
+severe the tremor is~\cite{yamamotoFocusedUltrasoundThalamotomy2021}. The principle of this form of treatment is the transmission of the acoustic waves from a transducer, which is 
+focused at a particular distance from the transducer. With image guidance, this procedure is used for various medical treatments~\cite{bidesiRoleNeuroimagingParkinsons2021, yamamotoFocusedUltrasoundThalamotomy2021}. 
+For tremor-dominant Parkinson's, the ventralis intermedius (VIM) is the target nucleus, whereas for other motor subtypes with prominent rigidity and bradykinesia, common targets 
+include the subthalamic nucleus (STN) or the pallidothalamic tract (PTT)~\cite{sinaiFocusedUltrasoundThalamotomy2022, yamamotoFocusedUltrasoundThalamotomy2021}. 
+The mechanism of action useful in the treatment of tremor by FUS is thermal ablation. Thermal ablation uses HIFU, a medical technique that uses high concentrations of ultrasound 
+waves to heat targeted tissues without any form of incision~\cite{moonenFocusedUltrasound2025}. Aside from tremor relief, this technique is used in the treatment of tumours and 
+in dermatology for skin tightening and collagen production.
+
+Machine learning methods have become increasingly prominent in neuroscience, where they are used to analyse high dimensional neural, imaging, and behavioural data and to uncover complex structure–function 
+relationships that are difficult to characterise with classical statistical techniques. In Parkinson's disease, these approaches have been applied
+In Parkinson's disease, recent systematic reviews show that machine learning has been applied to a wide range of diagnostic tasks using acoustic features, fluid and imaging biomarkers, 
+movement signals, and multimodal datasets, with studies commonly relying on tree based methods, support vector machines, and deep neural networks for patient classification\cite{shokrpourMachineLearningParkinsons2025a}
+
+However, In MRI-guided focused ultrasound trials for Parkinson's disease, these issues are particularly acute because cohorts are small, eligibility criteria are restrictive, and treatment 
+protocols evolve over time, limiting the amount of real data available for training and validating complex models. Synthetic data generation has therefore emerged as a promising strategy to 
+explore model behaviour, study overfitting, and investigate sample size requirements in a controlled setting by simulating larger, idealised patient cohorts that preserve key correlations 
+observed in real trials. In this work, a synthetic-data framework is used to train neural networks for predicting focused ultrasound outcomes in Parkinson's disease and to systematically 
+examine how dataset size, complexity, and outcome prevalence influence overfitting, apparent performance, and generalisation
+
+Against this backdrop, this project aims to predict focused ultrasound outcomes in Parkinson’s disease using neural networks trained on synthetic trial data. The goal is to see how well these 
+models perform.
+
+
+\section{Methods}
+
+\subsection*{Data}
+We used published summary statistics from clinical trials of focused ultrasound in Parkinson's disease. In each trial, the primary outcome was the change in motor symptoms after treatment, 
+measured by the MDS-UPDRS part III score. One trial reported 4-month outcomes and another reported 12-month outcomes, representing different follow-up durations.
+
+For the 4-month analysis, data came from the FUS group in the trial “Randomized Trial of Focused Ultrasound Subthalamotomy for Parkinson's Disease” by Martínez-Fernández et al.\ \cite{martinez-fernandezRandomizedTrialFocused2020}. From Tables 1 and 2 (OFF-medication data), we extracted the baseline means and standard deviations of the MDS-UPDRS III total score. These summary statistics were then used to generate a simulated dataset of 540 patients, matching the reported FUS sample size in this trial.
+
+\subsection*{Experimental Setup}
+For the simulated 4-month dataset, the outcome was the OFF motor score at 4 months, measured by the MDS-UPDRS part III. Baseline motor status was represented by both OFF and ON MDS-UPDRS part III scores. Follow-up time was coded as a numeric variable indicating the number of months from baseline to the 4-month assessment. Treatment characteristics were included through two categorical variables: \textit{laterality} (side of the procedure) and \textit{target} (anatomical target of the intervention).
+We modelled the relationship between baseline measures and the 4-month OFF motor outcome using a feed-forward neural network (multilayer perceptron). The inputs to the network were the baseline OFF and ON MDS-UPDRS III scores, laterality, and target. The output was the continuous 4-month OFF MDS-UPDRS III score. The model contained two fully connected hidden layers with nonlinear activation functions, allowing a flexible mapping from the input features to the predicted outcome.
+The network was trained in a supervised regression setting to minimise the mean squared error between predicted and observed 4-month scores, using a gradient-based optimisation algorithm. To reduce overfitting in this moderate sample size, we controlled model capacity and training duration using internal validation and early stopping. Model performance was evaluated on a held-out validation set using regression metrics, including mean absolute error and root mean squared error, reported in MDS-UPDRS III points.
+
+For the simulated 12-month dataset, the outcome was the OFF motor score at 12 months, measured by the MDS-UPDRS part III. Baseline motor status was represented by both OFF medication MDS-UPDRS part III scores. Follow-up time was coded as a numeric variable indicating the number of months from last FUS treatment and the laterality which were mixed(both Unilateral and bilateral) and target were included as categorical variables. The model contained two fully connected hidden layers with nonlinear activation functions, allowing a flexible mapping from the input features to the predicted outcome.
+The network was trained in a supervised regression setting to minimise the mean squared error between predicted and observed 4-month scores, using a gradient-based optimisation algorithm. To reduce overfitting in this moderate sample size, we controlled model capacity and training duration using internal validation and early stopping. Model performance was evaluated on a held-out validation set using regression metrics, including mean absolute error and root mean squared error, reported in MDS-UPDRS III points.
+
+\section{Results}
+\subsection*{4 month outcome data}
+The multilayer perceptron trained to predict 4-month OFF MDS-UPDRS part III achieved a validation mean absolute error of 3.38 and a root mean squared error of 4.23, corresponding to a mean squared error of 17.90.
+These values indicate that, on average, predictions were within approximately 3–4 UPDRS III points of the observed 4-month scores.
+
+\begin{table}[h!]
+    \centering
+    \caption{Performance of the multilayer perceptron for prediction of 4-month OFF MDS-UPDRS part III.}  
+    \vspace{0.5\baselineskip}
+    \begin{tabular}{lccc}
+        \hline
+        Model & MAE  & RMSE  & MSE \\
+        \hline
+        4-month MLP (OFF outcome) & 3.38 & 4.23 & 17.90 \\
+        \hline
+    \end{tabular}
+    \label{tab:mlp-4m}
+\end{table}
+
+Each point in the figure (Figure~\ref{fig:mlp-4m}) represents an individual patient, with predictions generated by a multilayer perceptron trained on baseline OFF motor severity, 
+follow-up scores at 4 months, and treatment-related variables. The close alignment of predicted values with the identity line indicates that the neural network accurately captures inter-individual 
+variability in 4-month motor outcomes.
+ Prediction errors were evenly distributed across the range of MDS-UPDRS part III scores, with no evidence of systematic bias at low or high severity 
+levels. These results support the ability of a relatively simple feed-forward neural network to model clinically meaningful motor outcomes in a heterogeneous post-treatment cohort.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{output_1.png}
+    \caption{Relationship between observed and predicted Off medication MDS-UPDRS part III scores at 4 months following treatment.}
+    \label{fig:mlp-4m}
+\end{figure}
+
+On individual test cases drawn from the dataset, predicted 4-month OFF MDS-UPDRS III values were often within 1 point of the observed score, 
+consistent with the aggregate MAE of 3.38 points
+% ... more text ...
+
+\subsection*{12 month outcome data}
+The multilayer perceptron trained to predict 12-month OFF medication MDS-UPDRS part III scores showed limited accuracy, with a mean absolute error of 11.16 points and a 
+root mean squared error of 14.11 points. These values indicate that, on average, the model’s predictions deviated from the observed 12-month scores by more than 10 points, 
+corresponding to a mean squared error of 198 points² and reflecting substantial residual variability in long-term outcomes that the network did not capture.
+
+\begin{table}[h!]
+    \centering
+    \caption{Performance of the multilayer perceptron for prediction of 12-month review Off medication MDS-UPDRS score III.}
+    \begin{tabular}{lccc}
+        \hline
+        Model & MAE & RMSE  & MSE \\
+        \hline
+        12-month MLP (OFF outcome) & 11.16 & 14.11 & 198  \\
+        \hline
+    \end{tabular}
+    \label{tab:mlp-12m}
+\end{table}
+
+At 12 months, predicted OFF motor scores remained strongly correlated with observed values, although prediction variability increased compared to the 4-month analysis. This increased dispersion
+is consistent with greater clinical heterogeneity at longer follow-up, including mixed unilateral and bilateral treatment cohorts and cumulative post-treatment effects. Despite this, 
+the neural network preserved a robust monotonic relationship across the full score range, indicating stable generalization to long-term outcomes.
+\vspace{-50.5\baselineskip}
+\noindent
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{output_2.jpeg}
+    \caption{Relationship between observed and predicted Off medication MDS-UPDRS part III scores at 12 months following treatment.}
+    \label{fig:mlp-12m}
+\end{figure}
+\clearpage
+
+\section{Discussion}
+The 4-month model benefited from a much simpler setting, which helps explain its better performance. In this analysis, all procedures were unilateral and focused on a single target nucleus, 
+so the input space was relatively homogeneous and easier for the MLP to learn. In contrast, the 12-month dataset combined more complex and heterogeneous information, including mixed treatment 
+laterality and different targets, together with greater clinical variability over time. This added complexity and mixture of patterns likely contributed to the much larger prediction errors at 
+12 months, even though the same type of neural network was used. The 4-month model works much better than the 12-month model: with MAE = 3.4 and RMSE = 4.2, the 4-month error is close to what is considered a small but meaningful change in MDS-UPDRS III, so predictions are fairly precise. 
+At 12 months, MAE =11 and RMSE = 14 are several times larger than that meaningful change, so the model is often far from the true score and not reliable for individual patients.
+
+\section{Conclusion}
+The project used a multilayer perceptron (MLP) neural network to predict focused ultrasound outcomes 
+in Parkinson's disease from synthetic trial data. It showed  that neural networks trained on synthetic clinical data can capture meaningful short-term treatment effects, but struggle to generalize to longer-term outcomes.
+While the models successfully learned consistent patterns in a relatively homogeneous setting, their performance decreased as clinical variability increased over time. 
+These results highlight both the potential and the limitations of synthetic data for outcome prediction, and suggest that reliable long-term forecasting will require more detailed and longitudinal patient information.
+
+\subsection*{Limitations}
+This project has some limitations. First, using synthetic data may not capture the full complexity of real patients, so results may not generalise perfectly. Second, only a simple MLP was tested, and more advanced models might perform better. Third, the analysis focused only on total motor scores (MDS‑UPDRS III) and did not include the different scores that consist of the total motor symptoms or quality of life measures.
+\clearpage
+\bibliographystyle{plain}   % or another style you prefer
+\bibliography{ref}    % your .bib file name without .bib
+
+\end{document}
+

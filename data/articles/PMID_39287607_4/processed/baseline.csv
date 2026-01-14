@@ -1,0 +1,2 @@
+study_id,n_patients,sex_male_n,sex_female_n,age_mean,age_sd,disease_duration_years_mean,disease_duration_years_sd,skull_density_ratio_mean,skull_density_ratio_sd,med_state
+PMID_39287607,10,8,2,66.7,3.2,11.2,3.4,0.48,0.02,off

@@ -1,0 +1,2 @@
+study_id,journal,study_design,country,n_total,n_fus,n_control,target_nucleus,parkinson_subtype,follow_up_months,primary_endpoint,secondary_endpoints,notes
+PMID_33369354,New England Journal of Medicine,"Randomized, sham-controlled trial",Multicenter,40,27,13,STN (subthalamic nucleus),Tremor-dominant Parkinson’s disease,"[4, 12]",Change in MDS-UPDRS III (off-medication),"['MDS-UPDRS III on-medication', 'Tremor score', 'Rigidity', 'Bradykinesia', 'PDQ-39']",Only 27 patients received FUS; sham-controlled design

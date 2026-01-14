@@ -1,0 +1,2 @@
+study_id,age_mean,age_sd,age_range,sex_male_pct,sex_female_pct,disease_duration_mean,disease_duration_sd,updrs_III_off_mean,updrs_III_on_mean,tremor_score_baseline,rigidity_score_baseline,bradykinesia_score_baseline,levodopa_equivalent_dose_mean,pdq39_baseline
+PMID_33369354,56.6,9.3,35–74,59,41,5.6,2.5,39.9,26.9,5.6,3.5,10.8,729.7,21.7
